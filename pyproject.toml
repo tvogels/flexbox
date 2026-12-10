@@ -1,12 +1,40 @@
 [build-system]
-requires = [
-    "setuptools>=42",
-    "wheel",
-    "pybind11>=2.10.1",
-    "cmake>=3.22",
-    "scikit-build>=0.15",
+requires = ["scikit-build-core>=0.11", "pybind11>=3"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "flexbox"
+version = "0.0.3"
+description = "FlexBox layout engine for Python"
+readme = "README.md"
+authors = [{ name = "Thijs Vogels" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["domtree>=0.0.5", "typing_extensions>=4", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
-build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/tvogels/flexbox"
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+wheel.packages = ["src/flexbox"]
+
+[tool.cibuildwheel]
+test-extras = ["test"]
+test-command = "pytest {project}/tests"
 
 [tool.isort]
 profile = "black"
